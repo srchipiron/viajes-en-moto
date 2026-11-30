@@ -65,6 +65,23 @@ la rama `main` en https://srchipiron.github.io/viajes-en-moto/ (hasta el 2026-11
 - Los GPX de Kurviger llegan con numeración antigua: comprobar siempre origen y destino
   por coordenadas antes de asignar el día.
 
+## Crear rutas (tools/rutas)
+
+- Creador de rutas propio, sin Kurviger ni red: `tools/rutas/crear_ruta.py` calcula con **Valhalla**
+  (perfil moto, sin peajes, 100 % asfalto) sobre un mapa OSM local, genera varias candidatas, las
+  puntúa por curvas (°/km en curvas de radio < 300 m) y guarda la mejor como GPX con track, altitud,
+  tiempos y puntos de ruta con nombre (`start`/`via`/`destination`).
+  `python crear_ruta.py Almería Tabernas Velefique Bacares Almería --estilo curvas --salida 09:30`
+  (estilos `curvas`, `equilibrada`, `rapida`; `--ritmo 1.1` si se queda corto).
+- El GPX entra tal cual en `tools/nuevo_viaje.py`: `gpx2json.py` lo marca con `fuente: "crear_ruta (Valhalla + OSM)"`
+  y `nuevo_viaje.py` toma de él origen, destino, `waypoints` y `gpx.vias` sin geocodificar.
+- El mapa vive fuera del repo (`RUTAS_DATOS`, por defecto `tools/rutas/datos/`, no versionado). En el PC
+  de Javi está en `G:\rutas-moto\datos` (Andalucía + altitudes SRTM) y las herramientas allí son copia de
+  estas. `tools/rutas/instalar.sh` instala Python 3.12 + pyvalhalla; `construir_mapa.py <pbf>` construye
+  grafo y `lugares.json` por etapas (`DESDE=<etapa>` para retomar). La altitud se añade sola si existe
+  `datos/elevacion/Nxx/NxxWyyy.hgt.gz`. Para España + Portugal, construir con `spain-latest` y `portugal-latest`.
+- `viajes/2026-12-prueba-filabres/` es la prueba del creador (un día, Almería–Filabres–Almería).
+
 ## Radares
 
 - `viajes/<id>/radares.json` lo genera `python3 tools/radares.py [--viaje <id>]` desde el fichero DATEX II del

@@ -796,7 +796,7 @@ function rutaHTML(e) {
       ${trackProfile(t)}
       <div class="statgrid">
         <div class="stat"><small>Distancia (GPX)</small><b>${fmtKm(t.km)}</b><small>Plan: ${e.km_aprox} km${Math.abs(diffKm) >= 5 ? ` (${diffKm > 0 ? '+' : ''}${Math.round(diffKm)})` : ''}</small></div>
-        <div class="stat"><small>Tiempo Kurviger</small><b>${fmtMin(t.duracion_min)}</b><small>Plan: ${esc(e.tiempo_real_aprox)} reales</small></div>
+        <div class="stat"><small>Tiempo ${String(t.fuente || '').startsWith('crear_ruta') ? 'estimado (crear_ruta)' : 'Kurviger'}</small><b>${fmtMin(t.duracion_min)}</b><small>Plan: ${esc(e.tiempo_real_aprox)} reales</small></div>
         ${e.gpx.kurviger ? `<div class="stat"><small>Kurviger Cloud ${fmtFecha(e.gpx.kurviger.exportado)}</small><b>${fmtKm(e.gpx.kurviger.km)} · ${fmtMin(e.gpx.kurviger.duracion_min)}</b><small>${e.gpx.kurviger.waypoints} puntos · perfil ${esc(e.gpx.kurviger.perfil)}${Math.abs(e.gpx.kurviger.duracion_min - (t.duracion_min || 0)) >= 15 ? ` · ${e.gpx.kurviger.duracion_min > t.duracion_min ? '+' : '−'}${fmtMin(Math.abs(e.gpx.kurviger.duracion_min - t.duracion_min))} respecto al GPX` : ''}</small></div>` : ''}
         <div class="stat"><small>Desnivel</small><b>+${fmtM(t.subida_m)}</b><small>−${fmtM(t.bajada_m)}</small></div>
         <div class="stat"><small>Altitud</small><b>${fmtM(t.alt_max_m)}</b><small>mín. ${fmtM(t.alt_min_m)}</small></div>

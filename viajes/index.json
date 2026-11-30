@@ -50,6 +50,15 @@
    "dias": 7,
    "km": 1984,
    "moto": "Honda NX500"
+  },
+  {
+   "id": "2026-12-prueba-filabres",
+   "nombre": "Prueba creador de rutas: Filabres",
+   "inicio": "2026-12-06",
+   "fin": "2026-12-06",
+   "dias": 1,
+   "km": 152,
+   "moto": "Honda NX500"
   }
  ]
 }

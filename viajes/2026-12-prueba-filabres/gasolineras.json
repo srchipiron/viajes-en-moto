@@ -1,0 +1,188 @@
+{
+ "fuente": "Ministerio para la Transición Ecológica · Geoportal de hidrocarburos (datos abiertos)",
+ "api": "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+ "producto": {
+  "id": 1,
+  "nombre": "Gasolina 95 E5"
+ },
+ "generado": "2026-11-30",
+ "umbral_m": 400,
+ "aviso": "Precios del día que publica cada gasolinera al Ministerio; pueden cambiar a lo largo del día. Solo gasolineras a menos de 400 m del track: las del pueblo de al lado no salen. El horario es el declarado; en pueblos pequeños, comprobarlo.",
+ "por_dia": {
+  "1": [
+   {
+    "id": "10168",
+    "prov": "04",
+    "rotulo": "Cepsa",
+    "municipio": "Almería",
+    "direccion": "Calle Carretera De Nijar, S/n",
+    "horario": "L: 06:00-00:00",
+    "lat": 36.84586,
+    "lon": -2.45011,
+    "km": 1.6,
+    "dist_m": 192
+   },
+   {
+    "id": "16467",
+    "prov": "04",
+    "rotulo": "Raspaoil Almeria",
+    "municipio": "Almería",
+    "direccion": "Carretera Del Mami Km 0,4 Al-3117 Km. 0,4",
+    "horario": "L: 06:00-22:00",
+    "lat": 36.85122,
+    "lon": -2.45217,
+    "km": 2.3,
+    "dist_m": 2
+   },
+   {
+    "id": "9131",
+    "prov": "04",
+    "rotulo": "Alcampo",
+    "municipio": "Almería",
+    "direccion": "Avenida Del Mediterraneo, S/n",
+    "horario": "L-D: 24H",
+    "lat": 36.85244,
+    "lon": -2.44681,
+    "km": 2.7,
+    "dist_m": 377
+   },
+   {
+    "id": "5620",
+    "prov": "04",
+    "rotulo": "Cepsa",
+    "municipio": "Almería",
+    "direccion": "Carretera N-340a Km. 444",
+    "horario": "L-D: 06:00-23:30",
+    "lat": 36.85778,
+    "lon": -2.44728,
+    "km": 3.2,
+    "dist_m": 27
+   },
+   {
+    "id": "14985",
+    "prov": "04",
+    "rotulo": "Plenergy",
+    "municipio": "Huércal de Almería",
+    "direccion": "Carretera Torrecárdenas Nº 167 Km. 8",
+    "horario": "L-D: 24H",
+    "lat": 36.86669,
+    "lon": -2.44094,
+    "km": 4.4,
+    "dist_m": 8
+   },
+   {
+    "id": "16149",
+    "prov": "04",
+    "rotulo": "Gonzalez Cañabate, S.l.",
+    "municipio": "Viator",
+    "direccion": "Calle Sierra Nevada, 90",
+    "horario": "L-D: 06:00-22:00",
+    "lat": 36.88033,
+    "lon": -2.42325,
+    "km": 7.0,
+    "dist_m": 192
+   },
+   {
+    "id": "15456",
+    "prov": "04",
+    "rotulo": "Energy Carburantes",
+    "municipio": "Viator",
+    "direccion": "Calle Sierra Atalaya, 6",
+    "horario": "L-D: 06:30-22:30",
+    "lat": 36.87931,
+    "lon": -2.42297,
+    "km": 7.0,
+    "dist_m": 307
+   },
+   {
+    "id": "13591",
+    "prov": "04",
+    "rotulo": "Repsol",
+    "municipio": "Viator",
+    "direccion": "Poligono Sierra De Cazorla, S7n",
+    "horario": "L-D: 24H",
+    "lat": 36.88331,
+    "lon": -2.42069,
+    "km": 7.0,
+    "dist_m": 345
+   },
+   {
+    "id": "5769",
+    "prov": "04",
+    "rotulo": "Repsol",
+    "municipio": "Rioja",
+    "direccion": "Cr A-92, 386",
+    "horario": "L-D: 06:00-22:00",
+    "lat": 36.96075,
+    "lon": -2.46658,
+    "km": 17.6,
+    "dist_m": 31
+   },
+   {
+    "id": "6839",
+    "prov": "04",
+    "rotulo": "Bp La Era Tabernas",
+    "municipio": "Tabernas",
+    "direccion": "Avenida Ricardo Fabrega, 81",
+    "horario": "L-J: 06:00-21:00; V-S: 06:00-22:00; D: 06:00-21:00",
+    "lat": 37.05728,
+    "lon": -2.38756,
+    "km": 32.7,
+    "dist_m": 45
+   },
+   {
+    "id": "5647",
+    "prov": "04",
+    "rotulo": "Repsol",
+    "municipio": "Tabernas",
+    "direccion": "Autovia Cr A 92 Km. 379",
+    "horario": "L-D: 06:00-21:30",
+    "lat": 37.01642,
+    "lon": -2.44606,
+    "km": 127.4,
+    "dist_m": 91
+   },
+   {
+    "id": "6861",
+    "prov": "04",
+    "rotulo": "Repsol",
+    "municipio": "Huércal de Almería",
+    "direccion": "Carretera N-340 Km. 446",
+    "horario": "L-D: 06:00-22:00",
+    "lat": 36.87497,
+    "lon": -2.44478,
+    "km": 147.0,
+    "dist_m": 381
+   },
+   {
+    "id": "14916",
+    "prov": "04",
+    "rotulo": "Sectoroil",
+    "municipio": "Almería",
+    "direccion": "Calle Rosita, 25",
+    "horario": "L-D: 07:00-21:30",
+    "lat": 36.86797,
+    "lon": -2.44139,
+    "km": 147.7,
+    "dist_m": 73
+   },
+   {
+    "id": "16143",
+    "prov": "04",
+    "rotulo": "Plenergy",
+    "municipio": "Huércal de Almería",
+    "direccion": "Carretera Torrecárdenas Km. 16",
+    "horario": "L-D: 24H",
+    "lat": 36.86519,
+    "lon": -2.44281,
+    "km": 148.0,
+    "dist_m": 19
+   }
+  ]
+ },
+ "provincias_por_dia": {
+  "1": [
+   "04"
+  ]
+ }
+}

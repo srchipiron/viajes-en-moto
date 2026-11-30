@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "version": 1,
+    "revision": 1,
+    "actualizado": "2026-11-30",
+    "uso": "Fuente de verdad del viaje para la app. Actualizar estados en vez de rehacer el plan.",
+    "cambios": [
+      "Viaje creado con tools/nuevo_viaje.py a partir de 1 GPX"
+    ]
+  },
+  "proyecto": {
+    "nombre": "Prueba creador de rutas: Filabres",
+    "nombre_corto": "Filabres",
+    "fechas": {
+      "inicio": "2026-12-06",
+      "fin": "2026-12-06",
+      "dias": 1,
+      "noches": 0
+    },
+    "distancia_total_aprox_km": 152,
+    "moto": {
+      "modelo": "Honda NX500",
+      "autonomia_orientativa_km": 380,
+      "regla_gasolina": "En sierra, llenar cada vez que se baje de medio deposito."
+    }
+  },
+  "itinerario": [
+    {
+      "dia": 1,
+      "fecha": "2026-12-06",
+      "dia_semana": "domingo",
+      "tipo": "montaña",
+      "origen": "Almería",
+      "destino": "Almería",
+      "km_aprox": 152,
+      "tiempo_real_aprox": "3h35",
+      "dificultad": 4,
+      "fatiga": 2,
+      "perfil_kurviger": "Por definir",
+      "salida": "09:30",
+      "llegada_prevista": "13:45",
+      "meteo_puntos": [
+        {
+          "nombre": "Mitad del dia 1",
+          "lat": 37.26,
+          "lon": -2.45
+        },
+        {
+          "nombre": "Almería",
+          "lat": 36.84,
+          "lon": -2.46
+        }
+      ],
+      "waypoints": [
+        "Almería",
+        "Tabernas",
+        "Velefique",
+        "Bacares",
+        "Gérgal",
+        "Almería"
+      ],
+      "gpx": {
+        "archivo": "gpx/dia-01.gpx",
+        "track": "tracks/dia-01.json",
+        "vias": [
+          "Tabernas",
+          "Velefique",
+          "Bacares",
+          "Gérgal"
+        ],
+        "nota": "Generado con tools/nuevo_viaje.py desde filabres.gpx (151.9 km, 187 min de crear_ruta)."
+      },
+      "notas": [
+        "Horario orientativo: 3h05 de Kurviger mas un 15 % y 40 min de paradas."
+      ]
+    }
+  ],
+  "alojamientos_resumen": [],
+  "contactos": {
+    "emergencias": "112",
+    "en_casa": {
+      "nombre": "Contacto en casa",
+      "telefono": null,
+      "local": true,
+      "nota": "El numero no se guarda en el repositorio: se introduce en la app y queda solo en el movil."
+    }
+  },
+  "principios_para_claude": [
+    "No cambiar destinos ni bases sin una razon fuerte y explicita.",
+    "No añadir turismo por añadir.",
+    "Priorizar seguridad, fluidez y disfrute sobre kilometraje o espectacularidad.",
+    "No proponer jornadas reales de conduccion superiores a 4h.",
+    "Justificar cada cambio con impacto en km, tiempo, dificultad y fatiga.",
+    "No inventar disponibilidad, horarios ni precios; verificar antes.",
+    "Este JSON es la fuente de verdad: actualizar estados, no rehacer el plan."
+  ]
+}

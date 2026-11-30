@@ -106,8 +106,13 @@ def main():
         if not t['track']:
             raise SystemExit(f'{origen_gpx} no trae track (<trk>): exporta el GPX de Kurviger con la ruta calculada, no solo los puntos')
         ini, fin, mitad = t['track'][0], t['track'][-1], t['track'][len(t['track']) // 2]
-        origen = anterior or lugar(ini[0], ini[1], a.sin_red, f'Salida dia {n}')
-        destino = lugar(fin[0], fin[1], a.sin_red, f'Llegada dia {n}')
+        # Los GPX de tools/rutas/crear_ruta.py traen los nombres de salida, vias y llegada
+        nombres = [v['nombre'] for v in t.get('vias', []) if v.get('nombre')] if t.get('fuente', '').startswith('crear_ruta') else []
+        if len(nombres) >= 2:
+            origen, destino = anterior or nombres[0], nombres[-1]
+        else:
+            origen = anterior or lugar(ini[0], ini[1], a.sin_red, f'Salida dia {n}')
+            destino = lugar(fin[0], fin[1], a.sin_red, f'Llegada dia {n}')
         anterior = destino
         # Tiempo real: el de Kurviger mas un 15 % (arranques, pueblos, repostajes). Paradas: 20 min
         # por cada hora y media de moto. Todo orientativo: se ajusta a mano al preparar el dia.
@@ -134,13 +139,14 @@ def main():
                 {'nombre': f'Mitad del dia {n}', 'lat': round(mitad[0], 2), 'lon': round(mitad[1], 2)},
                 {'nombre': destino, 'lat': round(fin[0], 2), 'lon': round(fin[1], 2)},
             ],
-            'waypoints': [origen, destino],
+            'waypoints': [origen] + nombres[1:-1] + [destino],
             'gpx': {
                 'archivo': gpx_rel,
                 'track': track_rel,
-                'vias': [],
+                'vias': nombres[1:-1],
                 'nota': f'Generado con tools/nuevo_viaje.py desde {os.path.basename(origen_gpx)} '
-                        f'({t["km"]} km, {t.get("duracion_min") or "?"} min de Kurviger). Poner nombre a las vias en "vias".',
+                        f'({t["km"]} km, {t.get("duracion_min") or "?"} min de {"crear_ruta" if nombres else "Kurviger"}).'
+                        + ('' if nombres else ' Poner nombre a las vias en "vias".'),
             },
             'notas': [f'Horario orientativo: {dur(kurv)} de Kurviger mas un 15 % y {paradas} min de paradas.'],
         })
