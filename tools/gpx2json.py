@@ -111,7 +111,7 @@ def main(src, dst):
     lats = [p[0] for p in pts]; lons = [p[1] for p in pts]
     out = {
         'nombre': name,
-        'fuente': 'Kurviger GPX',
+        'fuente': 'crear_ruta (Valhalla + OSM)' if root.get('creator', '').startswith('crear_ruta') else 'Kurviger GPX',
         'km': round(total / 1000, 1),
         'duracion_min': dur,
         'subida_m': round(up) if up is not None else None,

@@ -12,6 +12,9 @@ y ahora sirve de plantilla para los siguientes.
 
 ## Crear un viaje nuevo
 
+> Las rutas se pueden sacar de Kurviger o del creador propio `tools/rutas/crear_ruta.py`
+> (Valhalla + OpenStreetMap, sin conexión, puntúa por curvas): sus GPX entran igual en el paso 2.
+
 1. Monta las rutas en Kurviger, una por día, y expórtalas como GPX **con la ruta calculada**
    (que lleven track, no solo los puntos).
 2. Genera el viaje:
