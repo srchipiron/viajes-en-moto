@@ -36,6 +36,17 @@ la rama `main` en https://srchipiron.github.io/viajes-en-moto/ (hasta el 2026-11
   lleva el sufijo `@<id>` (ver `claves()`); el primer viaje conserva las claves sin sufijo porque
   así están en el móvil. Contactos personales, póliza y tema son del dispositivo, sin sufijo.
 
+## Rutas de un día y historial
+
+- Claude hace de diseñador de rutas: propone, Javier navega con Kurviger. Criterios (solo asfalto,
+  etapas de ~5 h, comida en un pueblo concreto, autovía solo para enlazar…) al principio de
+  `rutas/historial.md`.
+- Antes de proponer una ruta, leer `rutas/historial.md` y priorizar carreteras nuevas; si se repite
+  alguna, decirlo y por qué. Cuando Javier diga «hecha» (o «hecha con cambios: …»), añadir la entrada
+  con fecha, zonas, carreteras principales y valoración, y publicar como cualquier otro cambio.
+- GPX de cada ruta de un día (solo puntos de paso, pocos y en los cruces clave) en
+  `rutas/gpx/AAAA-MM-DD-nombre.gpx`.
+
 ## Fuente de verdad
 
 - El `viaje.json` de cada viaje es la única fuente de datos. La app no tiene datos propios.
