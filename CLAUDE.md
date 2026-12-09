@@ -39,13 +39,17 @@ la rama `main` en https://srchipiron.github.io/viajes-en-moto/ (hasta el 2026-11
 ## Rutas de un día y historial
 
 - Claude hace de diseñador de rutas: propone, Javier navega con Kurviger. Criterios (solo asfalto,
-  etapas de ~5 h, comida en un pueblo concreto, autovía solo para enlazar…) al principio de
-  `rutas/historial.md`.
-- Antes de proponer una ruta, leer `rutas/historial.md` y priorizar carreteras nuevas; si se repite
-  alguna, decirlo y por qué. Cuando Javier diga «hecha» (o «hecha con cambios: …»), añadir la entrada
-  con fecha, zonas, carreteras principales y valoración, y publicar como cualquier otro cambio.
+  etapas de ~5 h, comida en un pueblo concreto, autovía solo para enlazar…) en `criterios` de
+  `rutas/historial.json`, que es el historial y lo que pinta la vista `#/rutas` (mapa, buscador
+  «¿ya he pasado por…?», fichas). Es común a todos los viajes, sin `@<id>`.
+- Antes de proponer una ruta, leer `rutas/historial.json` y priorizar carreteras nuevas; si se repite
+  alguna, decirlo y por qué. Cuando Javier diga «hecha» (o «hecha con cambios: …»), añadir a `rutas`
+  `{ id, tipo: "dia"|"viaje", titulo, inicio, fin, km, zonas, carreteras, etapas, valoracion (1-5 o
+  texto), nota }` más `gpx` y, si lo hay, `track` (json de `tools/gpx2json.py`), o `viaje: <id>` para un
+  viaje de la app; quitarlo de `planificadas` y añadir a `zonas_gastadas_almeria` lo que toque. Publicar
+  como cualquier otro cambio (no hace falta subir `VERSION`).
 - GPX de cada ruta de un día (solo puntos de paso, pocos y en los cruces clave) en
-  `rutas/gpx/AAAA-MM-DD-nombre.gpx`.
+  `rutas/gpx/AAAA-MM-DD-nombre.gpx`; con solo puntos de paso el mapa los une con línea discontinua.
 
 ## Fuente de verdad
 

@@ -152,6 +152,19 @@ function mockGeo(url) {
   if (nTramos !== 47) errors.push(`radares de tramo: ${nTramos}, esperados 47`);
   if (!/Radares de tramo/i.test(await page.locator('#view').innerText())) errors.push('vista de radares sin la seccion de tramos');
   console.log('radares:', totRad, 'puntos en España |', enRuta, 'sobre la ruta |', nTramos, 'tramos');
+  // historial de rutas (#/rutas): fichas, buscador y mapa con los tracks del viaje de 2026
+  await page.goto(BASE + '#/rutas', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => document.querySelectorAll('[data-hist-ruta]').length >= 1, null, { timeout: 15000 })
+    .catch(() => errors.push('vista de rutas recorridas sin cargar'));
+  await page.fill('#hist-q', 'a-349');
+  if (!/Ya recorrido/.test(await page.locator('#hist-res').innerText())) errors.push('el buscador del historial no encuentra la A-349');
+  await page.fill('#hist-q', 'zzqx');
+  if (!/Nuevo/.test(await page.locator('#hist-res').innerText())) errors.push('el buscador del historial no dice «Nuevo»');
+  await page.click('[data-mapa-hist=""]');
+  await page.waitForFunction(() => document.querySelectorAll('#mapa .leaflet-overlay-pane path').length >= 10, null, { timeout: 15000 })
+    .catch(() => errors.push('mapa del historial sin tracks'));
+  console.log('historial: tramos en el mapa', await page.locator('#mapa .leaflet-overlay-pane path').count());
+  await page.click('#mapa-cerrar');
   // tabla de rutas Kurviger en la guia
   await page.goto(BASE + '#/guia', { waitUntil: 'networkidle' });
   await page.waitForFunction(() => document.querySelectorAll('table.rutas tbody tr').length >= 11 && !document.querySelector('table.rutas .muted'), null, { timeout: 15000 }).catch(() => errors.push('tabla de rutas Kurviger incompleta'));

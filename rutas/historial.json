@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "actualizado": "2026-12-09",
+    "descripcion": "Historial de rutas hechas con la NX500. Lo pinta la vista #/rutas de la app. Claude lo lee antes de proponer una ruta y añade una entrada cuando Javier dice «hecha»."
+  },
+  "criterios": [
+    "Salida habitual: Almería; el 90 % de las rutas son por Almería y alrededores.",
+    "Solo asfalto: nada de pistas, caminos sin asfaltar ni tramos de tierra o grava, aunque sean cortos.",
+    "Paisaje y curvas fluidas: puertos de montaña y secundarias o comarcales con buen firme.",
+    "Autovía solo para enlazar cuando no haya otra opción razonable, diciendo cuántos km son.",
+    "Sin travesías urbanas largas ni asfalto muy roto.",
+    "Ruta de un día: parada para comer en un sitio concreto de un pueblo de la ruta.",
+    "Viaje de varios días: etapas de unas 5 h de moto real; nada de etapas de ~200 km si hay que pagar alojamiento.",
+    "Paradas para andar con el equipo puesto solo si de verdad merecen la pena.",
+    "Cada ruta con carreteras por número, km y tiempo estimados, gasolineras en tramos largos, qué tiene de especial y un GPX con pocos puntos de paso en los cruces clave."
+  ],
+  "zonas_gastadas_almeria": [
+    { "zona": "Calar Alto subiendo desde Gérgal", "ruta": "2026-09-viaje" },
+    { "zona": "Bajada de Bacares a Serón", "ruta": "2026-09-viaje" },
+    { "zona": "AL-9100 a María, Vélez-Blanco y Vélez-Rubio", "ruta": "2026-09-viaje" },
+    { "zona": "Chirivel, Oria y Cantoria", "ruta": "2026-09-viaje" },
+    { "zona": "A-349 de Macael a Tabernas por el puerto de Tahal (Filabres)", "ruta": "2026-09-viaje" }
+  ],
+  "rutas": [
+    {
+      "id": "2026-09-viaje",
+      "tipo": "viaje",
+      "titulo": "Cazorla, Cuenca, Albarracín, Maestrazgo y Júcar",
+      "inicio": "2026-09-14",
+      "fin": "2026-09-24",
+      "dias": 10,
+      "km": 1940,
+      "viaje": "2026-09-cazorla",
+      "zonas": ["Calar Alto", "Sierra de Cazorla", "Sierra de Segura", "Riópar", "La Mancha", "Serranía de Cuenca", "Albarracín", "Gúdar", "Maestrazgo", "Rincón de Ademuz", "Hoces del Cabriel", "Hoces del Júcar", "Sierra del Segura (Albacete)", "Moratalla", "Los Vélez", "Filabres"],
+      "carreteras": ["A-92", "A-317", "A-226", "A-1702", "A-2403", "TE-V-8008", "AL-9100", "A-349"],
+      "etapas": [
+        "Almería → Cazorla: A-92 hasta Gérgal, Calar Alto, Bacares, Serón, Baza, Pozo Alcón, Tíscar, Quesada, Cazorla, Puerto de las Palomas, Vadillo-Castril.",
+        "Cazorla → Riópar: Coto Ríos, presa del Tranco, A-317 (Hornos), Segura de la Sierra, Orcera, Siles.",
+        "Riópar → Cuenca: Alcaraz, Balazote, Barrax, La Gineta, Tarazona de la Mancha, Quintanar del Rey, Motilla del Palancar, Almodóvar del Pinar.",
+        "Cuenca → Albarracín: Villalba de la Sierra, Ventano del Diablo, Uña, Huélamo, Tragacete, nacimiento del Cuervo y del Tajo, Calomarde, Royuela.",
+        "Albarracín (circular): Tramacastilla, Noguera, Bronchales, Orihuela del Tremedal, Torres de Albarracín.",
+        "Albarracín → Alcalá de la Selva: Dornaque, Bezas, El Campillo, Teruel, Cedrillas.",
+        "Gúdar y Maestrazgo (circular): Valdelinares, Linares de Mora, Mosqueruela, Iglesuela del Cid, Cantavieja, A-226 a Mirambel, A-1702 a Ejulve (Ruta del Silencio, Órganos de Montoro), A-2403 a Aliaga, TE-V-8008 a Villarroya de los Pinares, Allepuz, Gúdar.",
+        "Alcalá de la Selva → Villargordo del Cabriel: Mora de Rubielos, Sarrión, Manzanera, Torrijas, Arcos de las Salinas, Losilla, Aras de los Olmos, Santa Cruz de Moya, Landete, Sinarcas, Utiel.",
+        "Villargordo → Alcalá del Júcar: Venta del Moro, Requena, Cofrentes, Casas de Ves.",
+        "Alcalá del Júcar → Moratalla: Jorquera, Valdeganga, Chinchilla, Peñas de San Pedro, Alcadozo, Liétor, Ayna, Elche de la Sierra, Férez, Socovos.",
+        "Moratalla → Almería: Caravaca, Barranda, AL-9100 a María, Vélez-Blanco, Vélez-Rubio, Chirivel, Oria, Cantoria, A-349 por Macael y Tahal, Tabernas, Benahadux."
+      ],
+      "valoracion": null,
+      "nota": "Primer viaje largo. Las etapas planificadas eran 11; los tracks son los GPX de Kurviger del viaje."
+    }
+  ],
+  "planificadas": [
+    { "titulo": "Andalucía y Algarve", "fechas": "Navidad 2026", "viaje": "2026-12-sur" },
+    { "titulo": "Almería–Fisterra por Portugal", "fechas": "26 dic 2026 – 6 ene 2027 (provisional)", "viaje": "2027-01-fisterra" }
+  ]
+}

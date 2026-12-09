@@ -3,7 +3,7 @@
    activo y ?viaje=<id> abre otro. Lo que el usuario apunta se guarda en localStorage. Sin build. */
 'use strict';
 
-const APP_VERSION = 'v4.1.1';   // debe coincidir con VERSION en sw.js: si no, el movil tiene codigo viejo
+const APP_VERSION = 'v4.8.0';   // debe coincidir con VERSION en sw.js: si no, el movil tiene codigo viejo
 /* Del dispositivo, comunes a todos los viajes */
 const CONTACTOS_KEY = 'viaje-nx500-contactos'; // telefonos personales y poliza: solo en este dispositivo
 const TEMA_KEY = 'viaje-nx500-tema';           // auto | light | dark
@@ -1595,7 +1595,7 @@ function viewResumen() {
         <div class="stat"><small>Distancia aprox.</small><b>${p.distancia_total_aprox_km} km</b></div>
         ${m.modelo ? `<div class="stat"><small>Moto</small><b>${esc(m.modelo)}</b></div>` : ''}
       </div>
-      <p class="row">${window.VIAJE_DATA ? '' : '<button class="btn primary" type="button" data-mapa="todos">🗺️ Mapa del viaje completo</button>'}<a class="btn" href="#/hoja">📄 Hoja de ruta</a></p>
+      <p class="row">${window.VIAJE_DATA ? '' : '<button class="btn primary" type="button" data-mapa="todos">🗺️ Mapa del viaje completo</button>'}<a class="btn" href="#/hoja">📄 Hoja de ruta</a><a class="btn" href="#/rutas">🏍️ Rutas recorridas</a></p>
     </div>
     ${instalarHTML()}
     ${estado || ''}
@@ -1920,7 +1920,7 @@ function viewGuia() {
     ${idiomaHTML(d.idioma)}
     <h2>Rutas en Kurviger</h2>
     ${rutasKurvigerHTML()}
-    <p class="row"><a class="btn" href="#/pueblos">🏘️ ¿Me acerco a ese pueblo?</a> <a class="btn" href="#/radares">📷 Radares</a> <a class="btn" href="#/gasolina">⛽ Gasolina</a></p>
+    <p class="row"><a class="btn" href="#/pueblos">🏘️ ¿Me acerco a ese pueblo?</a> <a class="btn" href="#/radares">📷 Radares</a> <a class="btn" href="#/gasolina">⛽ Gasolina</a> <a class="btn" href="#/rutas">🏍️ Rutas recorridas</a></p>
     ${nav.pantalla || nav.app ? `<h2>Navegación</h2>
     <div class="card"><dl>${dlPares([['Pantalla', nav.pantalla], ['Móvil', nav.movil], ['App', nav.app], ['Ubicación', nav.ubicacion_compartida], ['Si falla', nav.fallback], ['Sygic', nav.sygic]])}</dl></div>` : ''}
     ${Object.keys(KV).some((key) => k[key]) ? `<div class="card"><h3>Kurviger</h3><dl>${Object.keys(KV).map((key) => `<dt>${KV[key]}</dt><dd>${esc(k[key])}</dd>`).join('')}${k.mapas_offline ? `<dt>Mapas offline</dt><dd>${esc(k.mapas_offline.join(', '))} (${k.mapas_offline.length} provincias)</dd>` : ''}${k.rutas_a_crear ? `<dt>Rutas a crear</dt><dd>${k.rutas_a_crear}</dd>` : ''}</dl>${k.en_ruta ? `<h4>Siguiendo la ruta</h4>${list(k.en_ruta)}<p><small>Los puntos de despiste de cada día están en su ficha.</small></p>` : ''}</div>` : ''}
@@ -2053,7 +2053,137 @@ function viewRadares() {
     ${sinRadar.length ? `<div class="card ok"><p>Sin ningún radar ${esc(radarOrg())} ni cerca: días ${sinRadar.join(', ')}.</p></div>` : ''}`;
 }
 
-const VIEWS = { resumen: viewResumen, etapas: viewEtapas, noches: viewNoches, tiempo: viewTiempo, listas: viewListas, equipaje: viewEquipaje, guia: viewGuia, hoja: viewHoja, sos: viewSos, buscar: viewBuscar, ahora: viewAhora, pueblos: viewPueblos, radares: viewRadares, gasolina: viewGasolina };
+/* ---------- Historial de rutas (#/rutas) ----------
+   rutas/historial.json, comun a todos los viajes: lo ya recorrido, para no repetir carreteras.
+   Cada ruta tipo "viaje" pinta los tracks de viajes/<viaje>/; una de un dia, su `track` (json como
+   los de los viajes) o, si solo hay GPX de puntos de paso, una linea discontinua entre ellos. */
+const HIST_COLORS = ['#e6194b', '#4363d8', '#3cb44b', '#f58231', '#911eb4', '#469990', '#f032e6', '#9a6324', '#000075', '#808000'];
+function historialLoad() {
+  if (D.hist) return;
+  D.hist = { status: 'loading', data: null };
+  fetch('rutas/historial.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+    .then((data) => { D.hist = { status: 'ok', data }; rerender('rutas'); })
+    .catch((err) => { D.hist = { status: 'error', error: err.message }; rerender('rutas'); });
+}
+function histTexto(r) { return norm([r.titulo, r.inicio, (r.zonas || []).join(' '), (r.carreteras || []).join(' '), (r.etapas || []).join(' '), r.nota, r.valoracion].join(' ')); }
+function histFecha(r) { return r.fin && r.fin !== r.inicio ? `${fmtFecha(r.inicio)} – ${fmtFecha(r.fin)}` : fmtFecha(r.inicio); }
+function histEstrellas(v) { if (v == null || v === '') return ''; const n = Number(v); return Number.isFinite(n) ? `<span class="hist-nota" title="${n} de 5">${'★'.repeat(Math.round(n))}${'☆'.repeat(Math.max(0, 5 - Math.round(n)))}</span>` : `<span class="hist-nota">${esc(v)}</span>`; }
+function histBuscar(q) {
+  const box = document.getElementById('hist-res'); if (!box || !D.hist || !D.hist.data) return;
+  const t = norm(q).trim();
+  document.querySelectorAll('[data-hist-ruta]').forEach((c) => c.classList.remove('hist-match'));
+  if (t.length < 2) { box.innerHTML = ''; return; }
+  const rutas = D.hist.data.rutas || [];
+  const hits = rutas.map((r, i) => ({ r, i })).filter(({ r }) => histTexto(r).includes(t));
+  hits.forEach(({ i }) => { const c = document.querySelector(`[data-hist-ruta="${i}"]`); if (c) c.classList.add('hist-match'); });
+  if (!hits.length) { box.innerHTML = `<p class="hist-si-no ok">✅ <b>Nuevo:</b> «${esc(q.trim())}» no sale en ninguna ruta hecha.</p>`; return; }
+  box.innerHTML = `<p class="hist-si-no warn">🔁 <b>Ya recorrido</b> en ${hits.length === 1 ? 'una ruta' : `${hits.length} rutas`}:</p><ul>${hits.map(({ r }) => {
+    const et = (r.etapas || []).map((e, k) => ({ e, k })).filter(({ e }) => norm(e).includes(t));
+    return `<li><b>${esc(r.titulo)}</b> · ${histFecha(r)}${et.length ? `<br><small>${et.map(({ e, k }) => `Día ${k + 1}: ${esc(e)}`).join('<br>')}</small>` : ''}</li>`;
+  }).join('')}</ul>`;
+}
+function viewRutas() {
+  historialLoad();
+  const h = D.hist;
+  if (h.status === 'loading') return '<div class="card"><p class="muted">Cargando el historial de rutas…</p></div>';
+  if (h.status === 'error') return `<div class="card warn"><h3>Sin historial</h3><p>No se pudo cargar <code>rutas/historial.json</code> (${esc(h.error)}). Con conexión, abre la app otra vez.</p></div>`;
+  const d = h.data, rutas = (d.rutas || []).slice().sort((a, b) => String(b.inicio).localeCompare(String(a.inicio)));
+  const km = rutas.reduce((s, r) => s + (Number(r.km) || 0), 0);
+  const dias = rutas.reduce((s, r) => s + (Number(r.dias) || 1), 0);
+  const carreteras = [...new Set(rutas.flatMap((r) => r.carreteras || []))].sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+  const zonas = [...new Set(rutas.flatMap((r) => r.zonas || []))];
+  const idx = (r) => (d.rutas || []).indexOf(r);
+  return `<div class="card accent">
+      <div class="card-title"><h1>Rutas recorridas</h1><span class="badge">${rutas.length} ${rutas.length === 1 ? 'ruta' : 'rutas'}</span></div>
+      <div class="statgrid">
+        <div class="stat"><small>Kilómetros</small><b>${fmtKm(km)}</b></div>
+        <div class="stat"><small>Días de moto</small><b>${dias}</b></div>
+        <div class="stat"><small>Zonas</small><b>${zonas.length}</b></div>
+        <div class="stat"><small>Carreteras con número</small><b>${carreteras.length}</b></div>
+      </div>
+      ${window.VIAJE_DATA ? '' : '<p class="row"><button class="btn primary" type="button" data-mapa-hist>🗺️ Mapa de lo recorrido</button></p>'}
+    </div>
+    <div class="card">
+      <h3>¿Ya he pasado por…?</h3>
+      <input type="search" id="hist-q" class="hist-q" placeholder="Carretera, pueblo o sierra: A-349, Tahal, Cazorla…" autocomplete="off">
+      <div id="hist-res" aria-live="polite"></div>
+    </div>
+    ${(d.zonas_gastadas_almeria || []).length ? `<div class="card warn"><h3>Ya gastado cerca de Almería</h3><ul>${d.zonas_gastadas_almeria.map((z) => `<li>${esc(z.zona)}</li>`).join('')}</ul><p><small>Si una ruta nueva pasa por aquí, que diga por qué.</small></p></div>` : ''}
+    <h2>Hechas</h2>
+    ${rutas.map((r) => { const i = idx(r), color = HIST_COLORS[i % HIST_COLORS.length]; return `<div class="card hist-ruta" data-hist-ruta="${i}" style="--c:${color}">
+      <div class="card-title"><h3>${esc(r.titulo)}</h3><span class="badge">${r.tipo === 'viaje' ? `${r.dias || '?'} días` : 'Un día'}</span></div>
+      <p class="muted">${histFecha(r)}${r.km ? ` · ${fmtKm(r.km)}` : ''} ${histEstrellas(r.valoracion)}</p>
+      ${(r.carreteras || []).length ? `<p class="hist-carreteras">${r.carreteras.map((c) => `<span class="hist-ctra">${esc(c)}</span>`).join('')}</p>` : ''}
+      ${(r.zonas || []).length ? `<p class="hist-zonas">${r.zonas.map((z) => `<span class="badge">${esc(z)}</span>`).join(' ')}</p>` : ''}
+      ${(r.etapas || []).length ? `<details><summary>${r.etapas.length > 1 ? `Etapas (${r.etapas.length})` : 'Recorrido'}</summary><ol class="hist-etapas">${r.etapas.map((e) => `<li>${esc(e)}</li>`).join('')}</ol></details>` : ''}
+      ${r.nota ? `<p><small>${esc(r.nota)}</small></p>` : ''}
+      <p class="row">
+        ${window.VIAJE_DATA ? '' : `<button class="btn small" type="button" data-mapa-hist="${i}">🗺️ En el mapa</button>`}
+        ${r.viaje ? `<a class="btn small" href="?viaje=${encodeURIComponent(r.viaje)}#/resumen">Abrir el viaje</a>` : ''}
+        ${r.gpx ? `<a class="btn small" href="${esc(r.gpx)}" download>⬇️ GPX</a>` : ''}
+      </p>
+    </div>`; }).join('') || '<div class="card"><p class="muted">Todavía no hay rutas hechas.</p></div>'}
+    ${(d.planificadas || []).length ? `<h2>Planificadas, sin hacer</h2><div class="card"><ul>${d.planificadas.map((p) => `<li>${p.viaje ? `<a href="?viaje=${encodeURIComponent(p.viaje)}#/resumen">${esc(p.titulo)}</a>` : esc(p.titulo)} · <span class="muted">${esc(p.fechas || '')}</span></li>`).join('')}</ul><p><small>No cuentan como recorridas hasta que estén hechas.</small></p></div>` : ''}
+    ${carreteras.length ? `<h2>Carreteras</h2><div class="card"><p class="hist-carreteras">${carreteras.map((c) => `<span class="hist-ctra">${esc(c)}</span>`).join('')}</p><p><small>Solo las que tienen número apuntado; los pueblos de cada etapa están en su ficha.</small></p></div>` : ''}
+    ${(d.criterios || []).length ? `<details class="card"><summary><b>Criterios para diseñar rutas</b></summary><ul>${d.criterios.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''}`;
+}
+/* Puntos de un GPX (wpt, rtept o trkpt), para las rutas de un dia que solo traen puntos de paso. */
+async function gpxPuntos(url) {
+  const txt = await (await fetch(url)).text();
+  const doc = new DOMParser().parseFromString(txt, 'application/xml');
+  for (const tag of ['trkpt', 'rtept', 'wpt']) {
+    const pts = [...doc.getElementsByTagName(tag)].map((p) => [+p.getAttribute('lat'), +p.getAttribute('lon')]).filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b));
+    if (pts.length >= 2) return { pts, aprox: tag !== 'trkpt' };
+  }
+  return null;
+}
+async function openMapHist(sel) {
+  mapaAbrirCaja('Lo recorrido · cargando…');
+  try { await loadLeaflet(); } catch (err) { closeMap(); alert(err.message); return; }
+  const rutas = (D.hist && D.hist.data && D.hist.data.rutas) || [];
+  const cargadas = await Promise.all(rutas.map(async (r) => {
+    try {
+      if (r.viaje) {
+        const base = `viajes/${r.viaje}/`;
+        const plan = await (await fetch(`${base}viaje.json`)).json();
+        const ts = await Promise.all(plan.itinerario.filter((e) => e.gpx && e.gpx.track).map((e) => fetch(base + e.gpx.track).then((x) => x.json()).then((t) => ({ e, pts: t.track })).catch(() => null)));
+        return ts.filter(Boolean);
+      }
+      if (r.track) { const t = await (await fetch(r.track)).json(); return [{ pts: t.track }]; }
+      if (r.gpx) { const g = await gpxPuntos(r.gpx); return g ? [{ pts: g.pts, aprox: g.aprox }] : []; }
+    } catch (err) { /* sin esa ruta */ }
+    return [];
+  }));
+  if (document.getElementById('mapa').hidden) return;
+  mapaBase();
+  const capas = {}, bounds = [];
+  rutas.forEach((r, i) => {
+    const color = HIST_COLORS[i % HIST_COLORS.length];
+    const partes = cargadas[i]; if (!partes.length) return;
+    const g = L.featureGroup(partes.map((p) => L.polyline(p.pts, { color, weight: 5, opacity: .9, dashArray: p.aprox ? '8 8' : null })
+      .bindTooltip(`${esc(r.titulo)}${p.e ? ` · día ${p.e.dia}: ${esc(p.e.origen)} → ${esc(p.e.destino)}` : ''} · ${histFecha(r)}`, { sticky: true }))).addTo(LMAP);
+    const b = g.getBounds(); bounds.push(b);
+    const mid = partes[0].pts[Math.floor(partes[0].pts.length / 2)];
+    const num = L.marker(mid, { zIndexOffset: 1000, icon: L.divIcon({ className: 'via-icon via-dia', html: `<span style="background:${color}">${i + 1}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(LMAP).bindTooltip(esc(r.titulo));
+    num.on('click', () => mapaResaltar(String(i)));
+    capas[i] = { color, line: g, marcas: [num], bounds: b };
+  });
+  posMarker();
+  D.mapaCapas = capas; D.mapaSel = null;
+  D.mapaBounds = bounds.length ? bounds.reduce((a, b) => L.latLngBounds(a.getSouthWest(), a.getNorthEast()).extend(b)) : null;
+  const tot = rutas.reduce((s, r) => s + (Number(r.km) || 0), 0);
+  document.getElementById('mapa-titulo').textContent = `Lo recorrido · ${rutas.length} ${rutas.length === 1 ? 'ruta' : 'rutas'} · ${fmtKm(tot)}`;
+  const ley = document.getElementById('mapa-leyenda'); if (ley) ley.textContent = bounds.length ? 'Línea continua: track real · discontinua: solo puntos de paso. Toca una ruta abajo para verla sola.' : 'Ninguna ruta tiene track todavía.';
+  const dias = document.getElementById('mapa-dias');
+  if (dias) {
+    dias.hidden = false;
+    dias.innerHTML = `<button type="button" class="mapa-dia todos activo" data-mapa-dia="">Todas</button>` + rutas.map((r, i) => capas[i] ? `<button type="button" class="mapa-dia" data-mapa-dia="${i}" style="--c:${capas[i].color}"><b>${i + 1}</b>${esc(r.titulo)}</button>` : '').join('');
+  }
+  if (D.mapaBounds) LMAP.fitBounds(D.mapaBounds, { padding: [24, 24] }); else LMAP.setView([36.84, -2.46], 9);
+  setTimeout(() => { if (!LMAP) return; LMAP.invalidateSize(); if (sel != null && capas[sel]) mapaResaltar(String(sel)); }, 60);
+}
+
+const VIEWS = { resumen: viewResumen, etapas: viewEtapas, noches: viewNoches, tiempo: viewTiempo, listas: viewListas, equipaje: viewEquipaje, guia: viewGuia, hoja: viewHoja, sos: viewSos, buscar: viewBuscar, ahora: viewAhora, pueblos: viewPueblos, radares: viewRadares, gasolina: viewGasolina, rutas: viewRutas };
 
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
@@ -2084,7 +2214,7 @@ function render() {
   const { view, arg } = route();
   document.getElementById('view').innerHTML = VIEWS[view](arg);
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('active', a.dataset.view === view));
-  const titles = { resumen: 'Resumen', etapas: arg ? `Día ${arg}` : 'Etapas', noches: 'Noches', tiempo: 'Tiempo', listas: 'Listas', equipaje: 'Equipaje', guia: 'Guía', hoja: 'Hoja de ruta', sos: 'Emergencia', buscar: 'Buscar', ahora: 'Ahora', pueblos: 'Pueblos' };
+  const titles = { resumen: 'Resumen', etapas: arg ? `Día ${arg}` : 'Etapas', noches: 'Noches', tiempo: 'Tiempo', listas: 'Listas', equipaje: 'Equipaje', guia: 'Guía', hoja: 'Hoja de ruta', sos: 'Emergencia', buscar: 'Buscar', ahora: 'Ahora', pueblos: 'Pueblos', radares: 'Radares', gasolina: 'Gasolina', rutas: 'Rutas recorridas' };
   document.body.classList.toggle('vista-sos', view === 'sos');
   document.title = `${titles[view]} · ${nombreCorto()}`;
   window.scrollTo(0, 0);
@@ -2125,6 +2255,7 @@ document.addEventListener('submit', (ev) => {
 });
 let DIARIO_T = 0;
 document.addEventListener('input', (ev) => {
+  if (ev.target.id === 'hist-q') { histBuscar(ev.target.value); return; }
   const ta = ev.target.closest('[data-diario]'); if (!ta) return;
   clearTimeout(DIARIO_T);
   DIARIO_T = setTimeout(() => { const all = lsGet(DIARIO_KEY, {}); if (ta.value.trim()) all[ta.dataset.diario] = ta.value; else delete all[ta.dataset.diario]; lsSet(DIARIO_KEY, all); }, 400);
@@ -2135,6 +2266,7 @@ document.addEventListener('click', (ev) => {
   if (ev.target.closest('#meteo-refresh')) { meteoFetch(true); render(); return; }
   const del = ev.target.closest('[data-borrar]');
   if (del) { const f = del.closest('.tel-local'); setContactoLocal(f.dataset.campo === 'poliza' ? `${f.dataset.contacto}:poliza` : f.dataset.campo === 'texto' ? `${f.dataset.contacto}:texto` : f.dataset.contacto, ''); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  const mh = ev.target.closest('[data-mapa-hist]'); if (mh) { openMapHist(mh.dataset.mapaHist === '' ? null : mh.dataset.mapaHist); return; }
   const mb = ev.target.closest('[data-mapa]'); if (mb) { openMap(mb.dataset.mapa); return; }
   const av = ev.target.closest('[data-avisar]'); if (av) { avisarCasa(av.dataset.avisar); return; }
   const lz = ev.target.closest('[data-localizar]'); if (lz) { localizar(lz.dataset.localizar); return; }

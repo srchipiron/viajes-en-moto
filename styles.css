@@ -483,3 +483,18 @@ table.horario tr.now td:first-child { border-left: 3px solid var(--accent); padd
 .buscar input { flex: 1 1 200px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; }
 mark { background: var(--warn-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
 @media print { .topbar-btns { display: none; } }
+
+/* Historial de rutas (#/rutas) */
+.hist-q { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); margin: 6px 0; }
+#hist-res ul { margin: 4px 0 0; padding-left: 20px; }
+.hist-si-no { margin: 6px 0 0; padding: 8px 10px; border-radius: 10px; }
+.hist-si-no.ok { background: var(--ok-soft); }
+.hist-si-no.warn { background: var(--warn-soft); }
+.hist-ruta { border-left: 5px solid var(--c, var(--accent)); }
+.hist-ruta.hist-match { outline: 2px solid var(--warn); outline-offset: 2px; }
+.hist-carreteras { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.hist-ctra { font-weight: 700; font-size: .82rem; padding: 2px 8px; border-radius: 6px; background: #f2c200; color: #111; border: 1px solid #b08c00; letter-spacing: .02em; }
+.hist-zonas .badge { margin: 0 2px 4px 0; display: inline-block; }
+.hist-etapas { padding-left: 22px; margin: 6px 0; }
+.hist-etapas li { margin: 4px 0; }
+.hist-nota { color: #d49a00; letter-spacing: 1px; }
